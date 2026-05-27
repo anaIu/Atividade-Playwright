@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loja Qualidade FAG</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topo">
+    <p class="tag">Qualidade de Software</p>
+    <h1>Loja Qualidade FAG</h1>
+    <p>Um site simples para praticar testes end-to-end com Playwright.</p>
+  </header>
+
+  <main class="container">
+    <section class="painel" aria-labelledby="titulo-busca">
+      <h2 id="titulo-busca">Buscar produtos</h2>
+      <label for="busca">Digite nome ou categoria</label>
+      <input id="busca" data-testid="campo-busca" type="search" placeholder="Ex.: livro, mouse, caneca" />
+      <p id="resultado-busca" data-testid="resultado-busca">Mostrando todos os produtos.</p>
+    </section>
+
+    <section aria-labelledby="titulo-produtos">
+      <h2 id="titulo-produtos">Produtos</h2>
+      <div id="produtos" class="grade-produtos" data-testid="lista-produtos"></div>
+    </section>
+
+    <aside class="carrinho" aria-labelledby="titulo-carrinho">
+      <h2 id="titulo-carrinho">Carrinho</h2>
+      <ul id="itens-carrinho" data-testid="itens-carrinho"></ul>
+
+      <div class="linha-total">
+        <span>Subtotal</span>
+        <strong id="subtotal" data-testid="subtotal">R$ 0,00</strong>
+      </div>
+
+      <div class="cupom-box">
+        <label for="cupom">Cupom</label>
+        <div class="cupom-linha">
+          <input id="cupom" data-testid="campo-cupom" type="text" placeholder="FAG10" />
+          <button id="aplicar-cupom" type="button">Aplicar</button>
+        </div>
+        <p id="mensagem-cupom" data-testid="mensagem-cupom"></p>
+      </div>
+
+      <div class="linha-total destaque">
+        <span>Total</span>
+        <strong id="total" data-testid="total">R$ 0,00</strong>
+      </div>
+    </aside>
+
+    <section class="checkout" aria-labelledby="titulo-checkout">
+      <h2 id="titulo-checkout">Finalizar pedido</h2>
+      <form id="form-checkout" novalidate>
+        <label for="nome">Nome completo</label>
+        <input id="nome" name="nome" data-testid="campo-nome" type="text" />
+
+        <label for="email">E-mail</label>
+        <input id="email" name="email" data-testid="campo-email" type="email" />
+
+        <label for="entrega">Forma de entrega</label>
+        <select id="entrega" name="entrega" data-testid="campo-entrega">
+          <option value="">Selecione</option>
+          <option value="retirada">Retirada na instituicao</option>
+          <option value="entrega">Entrega local</option>
+        </select>
+
+        <button id="finalizar" type="submit">Finalizar pedido</button>
+      </form>
+      <p id="mensagem-checkout" data-testid="mensagem-checkout" role="status"></p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
